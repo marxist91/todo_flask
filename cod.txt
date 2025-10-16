@@ -1,0 +1,65 @@
+# Sous Windows (PowerShell)
+venv\Scripts\activate
+
+ Workflow cockpit‑ready
+1 Local
+pip install -r requirements.txt
+flask db init
+flask db migrate -m "Initial"
+flask db upgrade
+flask run
+
+
+2 Déploiement Heroku
+git init
+git add .
+git commit -m "First deploy"
+heroku create
+git push heroku main
+heroku run flask db upgrade
+
+
+3 Déploiement Railway
+- Connecte ton repo GitHub.
+- Ajoute FLASK_ENV=production et SECRET_KEY=... dans les variables Railway.
+- Railway injectera DATABASE_URL.
+- Lance flask db upgrade via la console Railway.
+
+✅ Résultat
+- Projet structuré et modulaire.
+- Migrations gérées avec Alembic.
+- Variables d’environnement propres avec .env.
+- Déploiement prêt sur Heroku/Railway avec Procfile et runtime.txt.
+
+
+
+
+todo_flask/
+│
+├── app.py                # Point d'entrée principal Flask
+├── config.py             # Configuration (dotenv + fallback)
+├── models.py             # Définition des modèles SQLAlchemy (User, Task)
+├── forms.py              # Formulaires Flask-WTF (Login, Register, Task)
+├── utils.py              # Fonctions utilitaires (export CSV/Excel, requêtes)
+│
+├── requirements.txt      # Dépendances cockpit-ready
+├── Procfile              # Commande de lancement Heroku/Railway
+├── runtime.txt           # Version Python pour Heroku
+├── .env                  # Variables d'environnement locales
+│
+├── migrations/           # Dossier auto-généré par Flask-Migrate
+│   ├── versions/         # Scripts de migration Alembic
+│   └── ...               # env.py, script.py.mako, etc.
+│
+├── templates/            # Templates Jinja2
+│   ├── base.html
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── add_task.html
+│   └── edit_task.html
+│
+└── static/               # Fichiers statiques (CSS, JS, images)
+    └── style.css
+
+👉 Veux‑tu que je t’ajoute aussi un Dockerfile cockpit‑ready (multi‑stage build, léger et optimisé) pour que ton projet soit déployable aussi bien en PaaS qu’en conteneur ?
