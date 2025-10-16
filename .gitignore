@@ -1,0 +1,52 @@
+# ============================
+# 🐍 Python
+# ============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+*.log
+
+# ============================
+# 📦 Environnements virtuels
+# ============================
+venv/
+env/
+.venv/
+
+# ============================
+# 🗄️ Bases de données locales
+# ============================
+*.sqlite3
+*.db
+todo.db
+
+# ============================
+# 🔑 Variables d'environnement
+# ============================
+.env
+.env.*
+
+# ============================
+# 🖼️ Fichiers statiques générés
+# ============================
+instance/
+uploads/
+media/
+
+# ============================
+# 🛠️ IDE / OS
+# ============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ============================
+# 🚀 Déploiement
+# ============================
+# (Heroku/Railway n'ont pas besoin de ces fichiers locaux)
+*.bak
